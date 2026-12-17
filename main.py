@@ -3,7 +3,7 @@ import os
 TRANS = bytes.maketrans(b"#\n.SE", b"00111")
 
 
-def solve_flat(block, width, stride, start, goal):
+def solve_flat(block, stride, start, goal):
     pad = b"#" * stride
     grid = bytearray(pad + block + b"\n" + pad)
     start += stride
@@ -128,7 +128,7 @@ def solve(block):
     # wins on wall-dense or long-corridor mazes.
     if cells < 1000 or (cells > 30000 and walls * 4 < cells):
         return solve_bits(block, stride, start, goal)
-    return solve_flat(block, width, stride, start, goal)
+    return solve_flat(block, stride, start, goal)
 
 
 def main():
